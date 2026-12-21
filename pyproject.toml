@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winlog-hunter"
+version = "1.0.0"
+description = "Detection and triage for Windows event logs and Sysmon telemetry"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["PyYAML>=5.4"]
+
+[project.optional-dependencies]
+evtx = ["python-evtx>=0.7"]
+
+[project.scripts]
+winlog-hunter = "winlog_hunter.cli:main"
+
+[tool.setuptools]
+packages = ["winlog_hunter"]

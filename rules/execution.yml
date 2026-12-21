@@ -1,0 +1,76 @@
+# Execution: how the code that shows up on the endpoint got started.
+- id: WH-001
+  name: Encoded PowerShell command line
+  description: >-
+    PowerShell was started with an encoded command block. Attackers encode the
+    script to keep the real payload out of plain-text command line logging;
+    legitimate administrators rarely do this on a workstation.
+  severity: high
+  technique:
+    id: T1059.001
+    name: "Command and Scripting Interpreter: PowerShell"
+  tags: [execution, powershell]
+  logsource:
+    event_ids: [1, 4688]
+  match:
+    all:
+      - field: Image
+        endswith: [\powershell.exe, \pwsh.exe]
+      - field: CommandLine
+        regex: '(?i)\s-(?:e|ec|en|enc|enco|encod|encode|encoded|encodedcommand)\s+[A-Za-z0-9+/=]{20,}'
+  references:
+    - https://attack.mitre.org/techniques/T1059/001/
+    - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe
+
+- id: WH-002
+  name: PowerShell download cradle
+  description: >-
+    PowerShell fetched and ran code from the network in one line. This is the
+    usual second stage of a phishing document or a macro: pull a script down
+    and pipe it straight into Invoke-Expression.
+  severity: high
+  technique:
+    id: T1105
+    name: "Ingress Tool Transfer"
+  tags: [execution, powershell, download]
+  logsource:
+    event_ids: [1, 4688]
+  match:
+    all:
+      - field: Image
+        endswith: [\powershell.exe, \pwsh.exe]
+    any:
+      - field: CommandLine
+        regex: '(?i)(iex|invoke-expression)[^|;]{0,120}(downloadstring|downloadfile|net\.webclient|invoke-webrequest|start-bitstransfer|\biwr\b)'
+      - field: CommandLine
+        regex: '(?i)new-object\s+(system\.)?net\.webclient'
+  references:
+    - https://attack.mitre.org/techniques/T1105/
+    - https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference
+
+- id: WH-003
+  name: Signed binary proxy execution (mshta, regsvr32, rundll32, certutil)
+  description: >-
+    A Microsoft-signed binary was used to launch content from a URL or an
+    inline script. These "living off the land" binaries run code that the
+    application allow-list already trusts.
+  severity: high
+  technique:
+    id: T1218
+    name: "System Binary Proxy Execution"
+  tags: [execution, lolbin]
+  logsource:
+    event_ids: [1, 4688]
+  match:
+    any:
+      - field: CommandLine
+        regex: '(?i)mshta(\.exe)?\s+("|'')?https?://'
+      - field: CommandLine
+        regex: '(?i)regsvr32(\.exe)?\s+.*scrobj\.dll'
+      - field: CommandLine
+        regex: '(?i)rundll32(\.exe)?\s+.*(javascript:|vbscript:|comsvcs\.dll)'
+      - field: CommandLine
+        regex: '(?i)certutil(\.exe)?\s+.*-urlcache'
+  references:
+    - https://attack.mitre.org/techniques/T1218/
+    - https://lolbas-project.github.io/

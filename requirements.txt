@@ -1,0 +1,4 @@
+PyYAML>=5.4
+
+# optional, only needed to read .evtx files:
+# python-evtx>=0.7

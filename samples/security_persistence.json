@@ -1,0 +1,1247 @@
+{
+  "Events": [
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4698,
+          "Version": 2,
+          "Level": 4,
+          "Task": 13312,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:40:12.442Z"
+          },
+          "EventRecordID": 4114,
+          "Channel": "Security",
+          "Computer": "WS-FIN-07",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "TaskName",
+              "#text": "\\Updater"
+            },
+            {
+              "@Name": "TaskContent",
+              "#text": "<Task><Actions><Exec><Command>powershell.exe</Command><Arguments>-nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA</Arguments></Exec></Actions></Task>"
+            },
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-5-21-8842-1104"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "a.hassan"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x4a1c2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4698,
+          "Version": 2,
+          "Level": 4,
+          "Task": 13312,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:40:50.113Z"
+          },
+          "EventRecordID": 4115,
+          "Channel": "Security",
+          "Computer": "WS-FIN-07",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "TaskName",
+              "#text": "\\Microsoft\\Windows\\SoftwareProtectionPlatform\\SvcRestartTask"
+            },
+            {
+              "@Name": "TaskContent",
+              "#text": "<Task><Actions><Exec><Command>%SystemRoot%\\system32\\slui.exe</Command></Exec></Actions></Task>"
+            },
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-5-21-8842-1104"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "SYSTEM"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x4a1c2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Service Control Manager",
+            "@Guid": "{555908d1-a6d7-4695-8e1e-26931d2012f4}"
+          },
+          "EventID": 7045,
+          "Version": 0,
+          "Level": 4,
+          "Task": 0,
+          "Opcode": 0,
+          "Keywords": "0x8080000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:41:20.700Z"
+          },
+          "EventRecordID": 4116,
+          "Channel": "System",
+          "Computer": "SRV-APP-02",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "ServiceName",
+              "#text": "WinUpdateSvc"
+            },
+            {
+              "@Name": "ImagePath",
+              "#text": "C:\\ProgramData\\WinUpdateSvc\\svc.exe -service"
+            },
+            {
+              "@Name": "ServiceType",
+              "#text": "user mode service"
+            },
+            {
+              "@Name": "StartType",
+              "#text": "auto start"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Service Control Manager",
+            "@Guid": "{555908d1-a6d7-4695-8e1e-26931d2012f4}"
+          },
+          "EventID": 7045,
+          "Version": 0,
+          "Level": 4,
+          "Task": 0,
+          "Opcode": 0,
+          "Keywords": "0x8080000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:41:45.221Z"
+          },
+          "EventRecordID": 4117,
+          "Channel": "System",
+          "Computer": "SRV-APP-02",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "ServiceName",
+              "#text": "Spooler"
+            },
+            {
+              "@Name": "ImagePath",
+              "#text": "C:\\Windows\\System32\\spoolsv.exe"
+            },
+            {
+              "@Name": "ServiceType",
+              "#text": "user mode service"
+            },
+            {
+              "@Name": "StartType",
+              "#text": "auto start"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4720,
+          "Version": 2,
+          "Level": 4,
+          "Task": 13824,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:44:03.815Z"
+          },
+          "EventRecordID": 4118,
+          "Channel": "Security",
+          "Computer": "DC-01",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "TargetUserName",
+              "#text": "svc_support"
+            },
+            {
+              "@Name": "TargetDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "TargetSid",
+              "#text": "S-1-5-21-8842-1104-2210"
+            },
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-5-21-8842-1104-1104"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "a.hassan"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x4a1c2"
+            },
+            {
+              "@Name": "SamAccountName",
+              "#text": "svc_support"
+            },
+            {
+              "@Name": "DisplayName",
+              "#text": "Support"
+            },
+            {
+              "@Name": "UserPrincipalName",
+              "#text": "-"
+            },
+            {
+              "@Name": "HomeDirectory",
+              "#text": "-"
+            },
+            {
+              "@Name": "PasswordLastSet",
+              "#text": "19/12/2026 09:44:03"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4720,
+          "Version": 2,
+          "Level": 4,
+          "Task": 13824,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:44:20.077Z"
+          },
+          "EventRecordID": 4119,
+          "Channel": "Security",
+          "Computer": "DC-01",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "TargetUserName",
+              "#text": "SRV-APP-02$"
+            },
+            {
+              "@Name": "TargetDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "TargetSid",
+              "#text": "S-1-5-21-8842-1104-3311"
+            },
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-5-18"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "SRV-APP-02$"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x3e7"
+            },
+            {
+              "@Name": "SamAccountName",
+              "#text": "SRV-APP-02$"
+            },
+            {
+              "@Name": "DisplayName",
+              "#text": "-"
+            },
+            {
+              "@Name": "UserPrincipalName",
+              "#text": "-"
+            },
+            {
+              "@Name": "HomeDirectory",
+              "#text": "-"
+            },
+            {
+              "@Name": "PasswordLastSet",
+              "#text": "-"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4728,
+          "Version": 2,
+          "Level": 4,
+          "Task": 13826,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:45:10.336Z"
+          },
+          "EventRecordID": 4120,
+          "Channel": "Security",
+          "Computer": "DC-01",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "MemberName",
+              "#text": "CN=Support,CN=Users,DC=corp,DC=local"
+            },
+            {
+              "@Name": "MemberSid",
+              "#text": "S-1-5-21-8842-1104-2210"
+            },
+            {
+              "@Name": "TargetUserName",
+              "#text": "Administrators"
+            },
+            {
+              "@Name": "TargetDomainName",
+              "#text": "BUILTIN"
+            },
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-5-21-8842-1104-1104"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "a.hassan"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x4a1c2"
+            },
+            {
+              "@Name": "PrivilegeList",
+              "#text": "-"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4728,
+          "Version": 2,
+          "Level": 4,
+          "Task": 13826,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:45:30.902Z"
+          },
+          "EventRecordID": 4121,
+          "Channel": "Security",
+          "Computer": "DC-01",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "MemberName",
+              "#text": "CN=Support,CN=Users,DC=corp,DC=local"
+            },
+            {
+              "@Name": "MemberSid",
+              "#text": "S-1-5-21-8842-1104-2210"
+            },
+            {
+              "@Name": "TargetUserName",
+              "#text": "Help Desk"
+            },
+            {
+              "@Name": "TargetDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-5-21-8842-1104-1104"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "a.hassan"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x4a1c2"
+            },
+            {
+              "@Name": "PrivilegeList",
+              "#text": "-"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4625,
+          "Version": 2,
+          "Level": 4,
+          "Task": 12544,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:47:04.501Z"
+          },
+          "EventRecordID": 4122,
+          "Channel": "Security",
+          "Computer": "DC-01",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-0-0"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "-"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "-"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x0"
+            },
+            {
+              "@Name": "TargetUserSid",
+              "#text": "S-1-0-0"
+            },
+            {
+              "@Name": "TargetUserName",
+              "#text": "administrator"
+            },
+            {
+              "@Name": "TargetDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "Status",
+              "#text": "0xc000006d"
+            },
+            {
+              "@Name": "FailureReason",
+              "#text": "%%2313"
+            },
+            {
+              "@Name": "SubStatus",
+              "#text": "0xc000006a"
+            },
+            {
+              "@Name": "LogonType",
+              "#text": "3"
+            },
+            {
+              "@Name": "LogonProcessName",
+              "#text": "NtLmSsp"
+            },
+            {
+              "@Name": "AuthenticationPackageName",
+              "#text": "NTLM"
+            },
+            {
+              "@Name": "WorkstationName",
+              "#text": "KALI"
+            },
+            {
+              "@Name": "TransmittedServices",
+              "#text": "-"
+            },
+            {
+              "@Name": "LmPackageName",
+              "#text": "-"
+            },
+            {
+              "@Name": "KeyLength",
+              "#text": "0"
+            },
+            {
+              "@Name": "ProcessId",
+              "#text": "0x0"
+            },
+            {
+              "@Name": "ProcessName",
+              "#text": "-"
+            },
+            {
+              "@Name": "IpAddress",
+              "#text": "10.10.14.7"
+            },
+            {
+              "@Name": "IpPort",
+              "#text": "50012"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4625,
+          "Version": 2,
+          "Level": 4,
+          "Task": 12544,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:47:13.511Z"
+          },
+          "EventRecordID": 4123,
+          "Channel": "Security",
+          "Computer": "DC-01",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-0-0"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "-"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "-"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x0"
+            },
+            {
+              "@Name": "TargetUserSid",
+              "#text": "S-1-0-0"
+            },
+            {
+              "@Name": "TargetUserName",
+              "#text": "administrator"
+            },
+            {
+              "@Name": "TargetDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "Status",
+              "#text": "0xc000006d"
+            },
+            {
+              "@Name": "FailureReason",
+              "#text": "%%2313"
+            },
+            {
+              "@Name": "SubStatus",
+              "#text": "0xc000006a"
+            },
+            {
+              "@Name": "LogonType",
+              "#text": "3"
+            },
+            {
+              "@Name": "LogonProcessName",
+              "#text": "NtLmSsp"
+            },
+            {
+              "@Name": "AuthenticationPackageName",
+              "#text": "NTLM"
+            },
+            {
+              "@Name": "WorkstationName",
+              "#text": "KALI"
+            },
+            {
+              "@Name": "TransmittedServices",
+              "#text": "-"
+            },
+            {
+              "@Name": "LmPackageName",
+              "#text": "-"
+            },
+            {
+              "@Name": "KeyLength",
+              "#text": "0"
+            },
+            {
+              "@Name": "ProcessId",
+              "#text": "0x0"
+            },
+            {
+              "@Name": "ProcessName",
+              "#text": "-"
+            },
+            {
+              "@Name": "IpAddress",
+              "#text": "10.10.14.7"
+            },
+            {
+              "@Name": "IpPort",
+              "#text": "50112"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4625,
+          "Version": 2,
+          "Level": 4,
+          "Task": 12544,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:47:22.521Z"
+          },
+          "EventRecordID": 4124,
+          "Channel": "Security",
+          "Computer": "DC-01",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-0-0"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "-"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "-"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x0"
+            },
+            {
+              "@Name": "TargetUserSid",
+              "#text": "S-1-0-0"
+            },
+            {
+              "@Name": "TargetUserName",
+              "#text": "administrator"
+            },
+            {
+              "@Name": "TargetDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "Status",
+              "#text": "0xc000006d"
+            },
+            {
+              "@Name": "FailureReason",
+              "#text": "%%2313"
+            },
+            {
+              "@Name": "SubStatus",
+              "#text": "0xc000006a"
+            },
+            {
+              "@Name": "LogonType",
+              "#text": "3"
+            },
+            {
+              "@Name": "LogonProcessName",
+              "#text": "NtLmSsp"
+            },
+            {
+              "@Name": "AuthenticationPackageName",
+              "#text": "NTLM"
+            },
+            {
+              "@Name": "WorkstationName",
+              "#text": "KALI"
+            },
+            {
+              "@Name": "TransmittedServices",
+              "#text": "-"
+            },
+            {
+              "@Name": "LmPackageName",
+              "#text": "-"
+            },
+            {
+              "@Name": "KeyLength",
+              "#text": "0"
+            },
+            {
+              "@Name": "ProcessId",
+              "#text": "0x0"
+            },
+            {
+              "@Name": "ProcessName",
+              "#text": "-"
+            },
+            {
+              "@Name": "IpAddress",
+              "#text": "10.10.14.7"
+            },
+            {
+              "@Name": "IpPort",
+              "#text": "50212"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4625,
+          "Version": 2,
+          "Level": 4,
+          "Task": 12544,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:47:31.531Z"
+          },
+          "EventRecordID": 4125,
+          "Channel": "Security",
+          "Computer": "DC-01",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-0-0"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "-"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "-"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x0"
+            },
+            {
+              "@Name": "TargetUserSid",
+              "#text": "S-1-0-0"
+            },
+            {
+              "@Name": "TargetUserName",
+              "#text": "administrator"
+            },
+            {
+              "@Name": "TargetDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "Status",
+              "#text": "0xc000006d"
+            },
+            {
+              "@Name": "FailureReason",
+              "#text": "%%2313"
+            },
+            {
+              "@Name": "SubStatus",
+              "#text": "0xc000006a"
+            },
+            {
+              "@Name": "LogonType",
+              "#text": "3"
+            },
+            {
+              "@Name": "LogonProcessName",
+              "#text": "NtLmSsp"
+            },
+            {
+              "@Name": "AuthenticationPackageName",
+              "#text": "NTLM"
+            },
+            {
+              "@Name": "WorkstationName",
+              "#text": "KALI"
+            },
+            {
+              "@Name": "TransmittedServices",
+              "#text": "-"
+            },
+            {
+              "@Name": "LmPackageName",
+              "#text": "-"
+            },
+            {
+              "@Name": "KeyLength",
+              "#text": "0"
+            },
+            {
+              "@Name": "ProcessId",
+              "#text": "0x0"
+            },
+            {
+              "@Name": "ProcessName",
+              "#text": "-"
+            },
+            {
+              "@Name": "IpAddress",
+              "#text": "10.10.14.7"
+            },
+            {
+              "@Name": "IpPort",
+              "#text": "50312"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4625,
+          "Version": 2,
+          "Level": 4,
+          "Task": 12544,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:47:40.541Z"
+          },
+          "EventRecordID": 4126,
+          "Channel": "Security",
+          "Computer": "DC-01",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-0-0"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "-"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "-"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x0"
+            },
+            {
+              "@Name": "TargetUserSid",
+              "#text": "S-1-0-0"
+            },
+            {
+              "@Name": "TargetUserName",
+              "#text": "administrator"
+            },
+            {
+              "@Name": "TargetDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "Status",
+              "#text": "0xc000006d"
+            },
+            {
+              "@Name": "FailureReason",
+              "#text": "%%2313"
+            },
+            {
+              "@Name": "SubStatus",
+              "#text": "0xc000006a"
+            },
+            {
+              "@Name": "LogonType",
+              "#text": "3"
+            },
+            {
+              "@Name": "LogonProcessName",
+              "#text": "NtLmSsp"
+            },
+            {
+              "@Name": "AuthenticationPackageName",
+              "#text": "NTLM"
+            },
+            {
+              "@Name": "WorkstationName",
+              "#text": "KALI"
+            },
+            {
+              "@Name": "TransmittedServices",
+              "#text": "-"
+            },
+            {
+              "@Name": "LmPackageName",
+              "#text": "-"
+            },
+            {
+              "@Name": "KeyLength",
+              "#text": "0"
+            },
+            {
+              "@Name": "ProcessId",
+              "#text": "0x0"
+            },
+            {
+              "@Name": "ProcessName",
+              "#text": "-"
+            },
+            {
+              "@Name": "IpAddress",
+              "#text": "10.10.14.7"
+            },
+            {
+              "@Name": "IpPort",
+              "#text": "50412"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4625,
+          "Version": 2,
+          "Level": 4,
+          "Task": 12544,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:47:49.551Z"
+          },
+          "EventRecordID": 4127,
+          "Channel": "Security",
+          "Computer": "DC-01",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-0-0"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "-"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "-"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x0"
+            },
+            {
+              "@Name": "TargetUserSid",
+              "#text": "S-1-0-0"
+            },
+            {
+              "@Name": "TargetUserName",
+              "#text": "administrator"
+            },
+            {
+              "@Name": "TargetDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "Status",
+              "#text": "0xc000006d"
+            },
+            {
+              "@Name": "FailureReason",
+              "#text": "%%2313"
+            },
+            {
+              "@Name": "SubStatus",
+              "#text": "0xc000006a"
+            },
+            {
+              "@Name": "LogonType",
+              "#text": "3"
+            },
+            {
+              "@Name": "LogonProcessName",
+              "#text": "NtLmSsp"
+            },
+            {
+              "@Name": "AuthenticationPackageName",
+              "#text": "NTLM"
+            },
+            {
+              "@Name": "WorkstationName",
+              "#text": "KALI"
+            },
+            {
+              "@Name": "TransmittedServices",
+              "#text": "-"
+            },
+            {
+              "@Name": "LmPackageName",
+              "#text": "-"
+            },
+            {
+              "@Name": "KeyLength",
+              "#text": "0"
+            },
+            {
+              "@Name": "ProcessId",
+              "#text": "0x0"
+            },
+            {
+              "@Name": "ProcessName",
+              "#text": "-"
+            },
+            {
+              "@Name": "IpAddress",
+              "#text": "10.10.14.7"
+            },
+            {
+              "@Name": "IpPort",
+              "#text": "50512"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Event": {
+        "System": {
+          "Provider": {
+            "@Name": "Microsoft-Windows-Security-Auditing",
+            "@Guid": "{54849625-5478-4994-a5ba-3e3b0328c30d}"
+          },
+          "EventID": 4624,
+          "Version": 2,
+          "Level": 4,
+          "Task": 12544,
+          "Opcode": 0,
+          "Keywords": "0x8020000000000000",
+          "TimeCreated": {
+            "@SystemTime": "2026-12-19T09:47:31.004Z"
+          },
+          "EventRecordID": 4128,
+          "Channel": "Security",
+          "Computer": "DC-01",
+          "Security": {
+            "@UserID": "S-1-5-18"
+          }
+        },
+        "EventData": {
+          "Data": [
+            {
+              "@Name": "SubjectUserSid",
+              "#text": "S-1-5-18"
+            },
+            {
+              "@Name": "SubjectUserName",
+              "#text": "DC-01$"
+            },
+            {
+              "@Name": "SubjectDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "SubjectLogonId",
+              "#text": "0x3e7"
+            },
+            {
+              "@Name": "TargetUserSid",
+              "#text": "S-1-5-21-8842-1104-1104"
+            },
+            {
+              "@Name": "TargetUserName",
+              "#text": "a.hassan"
+            },
+            {
+              "@Name": "TargetDomainName",
+              "#text": "CORP"
+            },
+            {
+              "@Name": "TargetLogonId",
+              "#text": "0x8c31f2"
+            },
+            {
+              "@Name": "LogonType",
+              "#text": "3"
+            },
+            {
+              "@Name": "LogonProcessName",
+              "#text": "Kerberos"
+            },
+            {
+              "@Name": "AuthenticationPackageName",
+              "#text": "Kerberos"
+            },
+            {
+              "@Name": "WorkstationName",
+              "#text": "-"
+            },
+            {
+              "@Name": "IpAddress",
+              "#text": "10.20.4.31"
+            },
+            {
+              "@Name": "IpPort",
+              "#text": "51422"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

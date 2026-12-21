@@ -1,0 +1,147 @@
+# Persistence: what keeps the attacker on the host after a reboot.
+- id: WH-007
+  name: Scheduled task created outside the Windows task tree
+  description: >-
+    A scheduled task was registered. Tasks under \Microsoft\Windows are
+    shipped with the operating system, so this rule only fires on task names an
+    administrator or an attacker chose.
+  severity: medium
+  technique:
+    id: T1053.005
+    name: "Scheduled Task/Job: Scheduled Task"
+  tags: [persistence, scheduled-task]
+  logsource:
+    event_ids: [4698]
+  match:
+    all:
+      - field: EventID
+        equals: 4698
+    none:
+      - field: TaskName
+        startswith: '\Microsoft\Windows'
+  references:
+    - https://attack.mitre.org/techniques/T1053/005/
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4698
+
+- id: WH-008
+  name: New service installed outside the system directories
+  description: >-
+    The service control manager installed a service whose binary sits outside
+    Windows\System32, SysWOW64 and Program Files. Legitimate installers
+    normally land in one of those; a binary in AppData, Temp or ProgramData is
+    the classic service-based backdoor.
+  severity: high
+  technique:
+    id: T1543.003
+    name: "Create or Modify System Process: Windows Service"
+  tags: [persistence, service]
+  logsource:
+    event_ids: [7045]
+  match:
+    all:
+      - field: EventID
+        equals: 7045
+      - field: ImagePath
+        exists: true
+    none:
+      - field: ImagePath
+        contains: ['\Windows\System32', '\Windows\SysWOW64', '\Program Files']
+  references:
+    - https://attack.mitre.org/techniques/T1543/003/
+    - https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+
+- id: WH-009
+  name: WMI event subscription created
+  description: >-
+    A permanent WMI event filter, consumer or binding was registered. The
+    subscription lives in the WMI repository, survives reboots and leaves no
+    service or scheduled task behind, which is why it is a favourite for
+    fileless persistence.
+  severity: high
+  technique:
+    id: T1546.003
+    name: "Event Triggered Execution: WMI Event Subscription"
+  tags: [persistence, wmi]
+  logsource:
+    event_ids: [19, 20, 21]
+  match:
+    all:
+      - field: EventID
+        equals: [19, 20, 21]
+      - field: EventType
+        startswith: Wmi
+  references:
+    - https://attack.mitre.org/techniques/T1546/003/
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+
+- id: WH-010
+  name: Run key modified
+  description: >-
+    A value was written under a Run or RunOnce key, which Windows executes at
+    every logon of the affected user.
+  severity: medium
+  technique:
+    id: T1547.001
+    name: "Boot or Logon Autostart Execution: Registry Run Keys"
+  tags: [persistence, registry]
+  logsource:
+    event_ids: [13]
+  match:
+    all:
+      - field: EventID
+        equals: 13
+      - field: TargetObject
+        regex: '(?i)\\CurrentVersion\\Run(Once)?(\\|$)'
+  references:
+    - https://attack.mitre.org/techniques/T1547/001/
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+
+- id: WH-013
+  name: Local user account created
+  description: >-
+    A new local account was created. Machine accounts (names ending in $) are
+    excluded because domain joins create them all the time; anything else
+    deserves a look at who created it.
+  severity: high
+  technique:
+    id: T1136.001
+    name: "Create Account: Local Account"
+  tags: [persistence, account]
+  logsource:
+    event_ids: [4720]
+  match:
+    all:
+      - field: EventID
+        equals: 4720
+      - field: TargetUserName
+        exists: true
+    none:
+      - field: TargetUserName
+        endswith: '$'
+  references:
+    - https://attack.mitre.org/techniques/T1136/001/
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720
+
+- id: WH-014
+  name: Account added to a privileged group
+  description: >-
+    A member was added to a group that grants administrative rights. Combined
+    with the account creation rule this is the usual "create an operator, give
+    it the keys" pair.
+  severity: high
+  technique:
+    id: T1098
+    name: "Account Manipulation"
+  tags: [persistence, account, privilege-escalation]
+  logsource:
+    event_ids: [4728, 4732, 4756]
+  match:
+    all:
+      - field: EventID
+        equals: [4728, 4732, 4756]
+      # 4728/4732/4756 put the group being modified in TargetUserName
+      - field: TargetUserName
+        equals: [Administrators, Domain Admins, Remote Desktop Users, Backup Operators]
+  references:
+    - https://attack.mitre.org/techniques/T1098/
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4728

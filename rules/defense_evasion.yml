@@ -1,0 +1,55 @@
+# Defense evasion: the attacker switching the sensors off.
+- id: WH-011
+  name: Windows Defender protection disabled
+  description: >-
+    Real-time protection was reported as disabled, the Defender registry value
+    was set to zero, or PowerShell was used to turn off a protection feature or
+    add an exclusion. This is usually the first thing malware does after
+    execution.
+  severity: high
+  technique:
+    id: T1562.001
+    name: "Impair Defenses: Disable or Modify Tools"
+  tags: [defense-evasion, defender]
+  logsource:
+    event_ids: [1, 13, 5001]
+  match:
+    any:
+      - field: EventID
+        equals: 5001
+      - all:
+          - field: EventID
+            equals: 13
+          - field: TargetObject
+            contains: Windows Defender
+          - field: Details
+            contains: 'DWORD (0x00000000)'
+      - all:
+          - field: EventID
+            equals: 1
+          - field: CommandLine
+            regex: '(?i)(Set-MpPreference|Add-MpPreference).{0,80}(DisableRealtimeMonitoring|DisableIOAVProtection|DisableBehaviorMonitoring|ExclusionPath|ExclusionProcess|DisableScriptScanning)'
+  references:
+    - https://attack.mitre.org/techniques/T1562/001/
+    - https://learn.microsoft.com/en-us/powershell/module/defender/set-mppreference
+
+- id: WH-012
+  name: Event log cleared
+  description: >-
+    The security log or the Sysmon log was cleared. There is almost no
+    legitimate reason to clear these on a production host, and it removes the
+    evidence of everything the attacker did before it.
+  severity: critical
+  technique:
+    id: T1070.001
+    name: "Indicator Removal: Clear Windows Event Logs"
+  tags: [defense-evasion, anti-forensics]
+  logsource:
+    event_ids: [104, 1102]
+  match:
+    all:
+      - field: EventID
+        equals: [104, 1102]
+  references:
+    - https://attack.mitre.org/techniques/T1070/001/
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-1102
