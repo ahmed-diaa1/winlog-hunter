@@ -1,0 +1,58 @@
+name: Feature request
+description: A detection, an input format or a report change you want
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change is this
+      options:
+        - New detection rule
+        - Change to an existing rule
+        - New input format or log source
+        - Report output (HTML or JSON)
+        - Command line or packaging
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The gap
+      description: What an analyst misses today because this does not exist.
+      placeholder: |
+        Sysmon event 8 (CreateRemoteThread) is not in the rule set, so process
+        injection into another process produces no alert at all.
+    validations:
+      required: true
+  - type: input
+    id: technique
+    attributes:
+      label: ATT&CK technique, for a rule
+      placeholder: T1055
+    validations:
+      required: false
+  - type: textarea
+    id: signal
+    attributes:
+      label: What the log shows when this happens
+      description: The event IDs and the fields that separate the real behaviour from the benign one.
+      placeholder: |
+        EventID 8, fields SourceImage, TargetImage, StartAddress.
+        Benign: TargetImage is a browser or the EDR agent.
+        Malicious: TargetImage is lsass.exe, or a process that never starts children of its own.
+    validations:
+      required: false
+  - type: textarea
+    id: sample
+    attributes:
+      label: Can you supply a sanitised sample
+      description: A record or two that should fire the rule, and a near miss that should not.
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything else
+    validations:
+      required: false

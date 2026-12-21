@@ -1,0 +1,87 @@
+name: Bug report
+description: A scan, rule or report that did not do what it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you paste a log, take out anything that identifies a real machine:
+        user names, host names, IP addresses, SIDs. A trimmed record is enough to
+        reproduce a parsing or matching problem.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you ran, what came out, and what you expected instead.
+      placeholder: |
+        python3 -m winlog_hunter scan -i logs/sysmon.json -o reports
+        WH-001 never fired, though the command line below is an encoded PowerShell block.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands, in order, starting from a fresh clone.
+      placeholder: |
+        1. python3 -m pip install -r requirements.txt
+        2. python3 -m winlog_hunter scan -i samples -o reports
+        3. open reports/report.html and look for WH-004
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it go wrong
+      options:
+        - Reading the log (sources.py / normalize.py)
+        - A rule does not fire, or fires when it should not (rules/)
+        - Rule validation (rules validate)
+        - HTML or JSON report (report.py)
+        - Command line (cli.py)
+        - Packaging or install
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID, if one is involved
+      placeholder: WH-004
+    validations:
+      required: false
+  - type: dropdown
+    id: input-format
+    attributes:
+      label: Input format
+      options:
+        - Flat JSON
+        - Nested Event/System/EventData JSON
+        - JSONL
+        - EVTX
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: The record that triggers it
+      description: One event, sanitised, as JSON. Keep the field names exactly as they appear in the log.
+      render: json
+    validations:
+      required: false
+  - type: textarea
+    id: output
+    attributes:
+      label: Console output
+      description: The scan summary or the traceback, copied as it printed.
+      render: shell
+    validations:
+      required: false
+  - type: input
+    id: versions
+    attributes:
+      label: winlog-hunter and Python versions
+      placeholder: winlog-hunter 1.0.0, Python 3.11.4, PyYAML 6.0.1
+    validations:
+      required: true
