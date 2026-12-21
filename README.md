@@ -4,6 +4,8 @@ Offline detection and triage for Windows event logs and Sysmon telemetry. Point 
 
 ![winlog-hunter HTML report](docs/report-overview.png)
 
+**Demo:** [the sample scan report on GitHub Pages](https://ahmed-diaa1.github.io/winlog-hunter/) - the HTML report built from the four sample logs in `samples/`, no install needed.
+
 ## What it does
 
 A Windows host writes down almost everything an attacker does, but the answer is buried in tens of thousands of events. winlog-hunter reads that log, flattens the different event shapes into one field map, runs 15 detection rules over it, and produces two files:
