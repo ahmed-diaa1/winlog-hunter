@@ -56,7 +56,7 @@ def _scan(args: argparse.Namespace) -> int:
         summary = ", ".join(f"{name} {counts[name]}" for name in SEVERITIES if counts[name])
         print(f"  alerts   {len(result.alerts)}" + (f"  ({summary})" if summary else ""))
         for label, path in written:
-            print(f"  {label:<9}{path}")
+            print(f"  {label:<12}{path}")
         if result.alerts and not args.quiet:
             print("\n  top alerts")
             for alert in result.alerts[:5]:
